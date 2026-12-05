@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Course Enrollment Management System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      line-height: 1.6;
+    }
+    select {
+      padding: 6px 10px;
+      font-size: 16px;
+      margin-left: 8px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 600px;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    th {
+      background-color: #f4f4f4;
+    }
+    .output-box {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      background-color: #fafafa;
+      max-width: 600px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Online Course Enrollment Management System</h2>
+
+  <label for="deptSelect"><strong>Select Department:</strong></label>
+  <select id="deptSelect" onchange="updateDashboard()">
+    <option value="CSE">CSE</option>
+    <option value="IT">IT</option>
+  </select>
+
+  <div class="output-box" id="output"></div>
+
+  <script>
+    const enrollments = [
+      { studentName: "Arun", rollNumber: "101", courseName: "JavaScript", department: "CSE", status: "Enrolled" },
+      { studentName: "Priya", rollNumber: "102", courseName: "React JS", department: "CSE", status: "Enrolled" },
+      { studentName: "Kumar", rollNumber: "103", courseName: "JavaScript", department: "CSE", status: "Pending" },
+      { studentName: "Divya", rollNumber: "104", courseName: "Python", department: "IT", status: "Enrolled" },
+      { studentName: "Ravi", rollNumber: "105", courseName: "Python", department: "IT", status: "Enrolled" }
+    ];
+
+    function updateDashboard() {
+      const selectedDept = document.getElementById("deptSelect").value;
+
+      const deptStudents = enrollments.filter(student => student.department === selectedDept);
+
+      const allDeptStudentNames = deptStudents.map(student => student.studentName);
+
+      const targetCourse = selectedDept === "CSE" ? "JavaScript" : "Python";
+
+      const courseStudents = deptStudents
+        .filter(student => student.courseName === targetCourse)
+        .map(student => student.studentName);
+
+      const enrolledCount = deptStudents.reduce((count, student) => {
+        if (student.courseName === targetCourse && student.status === "Enrolled") {
+          return count + 1;
+        }
+        return count;
+      }, 0);
+
+      const tableRows = deptStudents.map(s => `
+        <tr>
+          <td>${s.rollNumber}</td>
+          <td>${s.studentName}</td>
+          <td>${s.courseName}</td>
+          <td>${s.status}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("output").innerHTML = `
+        <ul>
+          <li><strong>Selected Department:</strong> ${selectedDept}</li>
+          <li><strong>Students:</strong> ${allDeptStudentNames.join(", ")}</li>
+          <li><strong>${targetCourse} Students:</strong> ${courseStudents.join(", ")}</li>
+          <li><strong>Total Enrolled in ${targetCourse}:</strong> ${enrolledCount}</li>
+        </ul>
+
+        <h4>Filtered Student Records (${selectedDept})</h4>
+        <table>
+          <thead>
+            <tr>
+              <th>Roll No</th>
+              <th>Student Name</th>
+              <th>Course</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${tableRows}
+          </tbody>
+        </table>
+      `;
+    }
+
+    updateDashboard();
+  </script>
+
+</body>
+</html>
