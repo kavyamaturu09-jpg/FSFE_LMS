@@ -1,0 +1,51 @@
+Scenario:
+
+A food delivery company wants to develop an Online Food Delivery System. Customers should be able to view available restaurants, check food categories, and identify restaurant locations. The system retrieves restaurant details from a JSON file and dynamically displays the information on a webpage.
+
+Tasks to Perform
+
+Create an HTML webpage with a heading named Online Food Delivery System and a section to display restaurant details.
+
+Create a JSON file containing at least five restaurant records with restaurant name, food category, and location.
+
+Write a JavaScript function using the Fetch API and async/await to retrieve restaurant details from the JSON file.
+
+Use DOM manipulation to dynamically display the restaurant name, food category, and location on the webpage.
+
+Implement a button named Load Restaurants to retrieve and display the restaurant details when clicked.
+
+Implement appropriate error handling using try...catch to handle errors during data retrieval.
+
+Sample JSON Data
+
+[
+  {
+    "name": "Spice Garden",
+    "category": "South Indian",
+    "location": "Vijayawada"
+  },
+  {
+    "name": "Food Palace",
+    "category": "North Indian",
+    "location": "Hyderabad"
+  },
+  {
+    "name": "Pizza Corner",
+    "category": "Fast Food",
+    "location": "Coimbatore"
+  },
+  {
+    "name": "Tasty Bites",
+    "category": "Chinese",
+    "location": "Chennai"
+  },
+  {
+    "name": "Green Leaf",
+    "category": "Vegetarian",
+    "location": "Madurai"
+  }
+]
+Expected Output
+
+Display restaurant details dynamically in the webpage when the user clicks the Load Restaurants button.
+
